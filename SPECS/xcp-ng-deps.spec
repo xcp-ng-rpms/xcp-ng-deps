@@ -109,6 +109,9 @@ Requires: irqbalance
 Requires: kexec-tools
 Requires: vcputune
 
+# Required in the installed host by host-installer
+Requires: dnf-plugins-core
+
 # Unversioned requires, sorted alphabetically, unreviewed
 # Requires: dracut-network
 # Requires: gnupg2
@@ -160,6 +163,7 @@ fi
 - Drop Obsoletes clauses
 - Drop duplicate Requires that are or were pulled from other packages
 - Stop pulling obsolete packages
+- Include dnf-plugins-core
 
 * Mon Mar 02 2026 Philippe Coval <philippe.coval@vates.tech> - 8.3-14
 - Require traceroute
