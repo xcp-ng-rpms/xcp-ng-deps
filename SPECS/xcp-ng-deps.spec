@@ -28,6 +28,7 @@ Requires: which
 Requires: xcp-ng-config
 Requires: xcp-ng-release
 Requires: xcp-ng-release-config
+Requires: xen-hypervisor-elf
 
 # Additional niceties
 Requires: bash-completion
@@ -164,6 +165,7 @@ fi
 - Drop duplicate Requires that are or were pulled from other packages
 - Stop pulling obsolete packages
 - Include dnf-plugins-core
+- Pull xen-hypervisor-elf, as xen-hypervisor since 4.20 only contains EFI binaries
 
 * Mon Mar 02 2026 Philippe Coval <philippe.coval@vates.tech> - 8.3-14
 - Require traceroute
