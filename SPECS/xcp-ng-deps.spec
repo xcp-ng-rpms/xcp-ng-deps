@@ -8,76 +8,72 @@ URL:            https://xcp-ng.org
 
 BuildArch:      noarch
 
-# Unversioned requires, sorted alphabetically
-# Extracted from groups.xml
-Requires: aic94xx-firmware
-Requires: bash-completion
-Requires: blktap
+# core distro in addition to Alma's @core
 Requires: bzip2
-Requires: chrony
-Requires: cifs-utils
-Requires: control-slice
 Requires: cronie-noanacron
-Requires: dracut-network
-Requires: e2fsprogs
-Requires: efibootmgr
-Requires: fcoe-utils
 Requires: gdisk
-Requires: gnupg2
 Requires: grub
 Requires: grub-efi
-Requires: guest-templates-json-data-linux
-Requires: guest-templates-json-data-other
-Requires: guest-templates-json-data-windows
-Requires: host-upgrade-plugin
-Requires: ipset
-Requires: irqbalance
-Requires: iscsi-initiator-utils
-Requires: kexec-tools
-Requires: kpatch
-Requires: linux-firmware
+Requires: openssh-server
+Requires: rootfiles
+Requires: rsyslog
+Requires: smartmontools
+Requires: usbutils
+Requires: wget
+
+# core XCP-ng distro
+Requires: xcp-ng-release
+Requires: xcp-ng-release-config
+
+# Additional niceties
+Requires: bash-completion
+Requires: cryptsetup
+Requires: htop
+Requires: iftop
 Requires: lsof
-Requires: makedumpfile
 Requires: mdadm
 Requires: memtest86+
 Requires: nano
 Requires: net-snmp
-Requires: nfs-utils
 Requires: openssh-clients
-Requires: openssh-server
 Requires: parted
-Requires: pmtools
-Requires: policycoreutils
-Requires: redhat-lsb-core
-Requires: redhat-lsb-submod-security
-Requires: rootfiles
-Requires: rrdd-plugins
 Requires: rsync
-Requires: rsyslog
-Requires: samba-client
-Requires: samba-winbind-clients
 Requires: screen
-Requires: sm-cli
-Requires: smartmontools
 Requires: strace
 Requires: sudo
-Requires: sysfsutils
-Requires: sysstat
-Requires: system-config-firewall-tui
 Requires: systemtap-runtime
 Requires: tcpdump
 Requires: traceroute
 Requires: unzip
-Requires: usbutils
+Requires: vim-minimal
+Requires: zip
+
+# deps that should live somewhere else
+Requires: chrony
+Requires: cifs-utils
+Requires: efibootmgr
+Requires: iscsi-initiator-utils
+
+# hardware support
+Requires: aic94xx-firmware
+Requires: linux-firmware
+Requires: vendor-drivers
+
+# XAPI stack (many should instead be Req'd by other packages)
+Requires: blktap
+Requires: control-slice
+# XAPI chokes on nvidia GPUs without that package
+Requires: gpumon
+Requires: guest-templates-json-data-linux
+Requires: guest-templates-json-data-other
+Requires: guest-templates-json-data-windows
+Requires: host-upgrade-plugin
+Requires: rrdd-plugins
+Requires: sm-cli
 Requires: varstored
 Requires: varstored-tools
-Requires: vcputune
-Requires: vendor-drivers
-Requires: vendor-update-keys
-Requires: vim-minimal
-Requires: vncsnapshot
 Requires: vncterm
-Requires: wget
+Requires: vncsnapshot
 Requires: wsproxy
 Requires: xapi-nbd
 Requires: xapi-storage-script
@@ -85,28 +81,44 @@ Requires: xapi-tests
 Requires: xcp-featured
 Requires: xcp-ng-plymouth-theme
 Requires: xcp-ng-pv-tools
-Requires: xcp-ng-release
-Requires: xcp-ng-release-config
 Requires: xcp-ng-xapi-plugins
 Requires: xcp-rrdd
-Requires: xdelta
 Requires: xen-crashdump-analyser
 Requires: xenopsd-cli
 Requires: xenopsd-xc
-Requires: xenserver-dracut
 Requires: xenserver-status-report
 Requires: xha
 Requires: xo-lite
 Requires: xsconsole
-Requires: zip
 
-# XAPI chokes on nvidia GPUs without that package
-Requires: gpumon
+# XAPI stack dependencies (most should instead be Req'd by other packages)
+Requires: e2fsprogs
+Requires: fcoe-utils
+Requires: nfs-utils
+Requires: samba-client
+Requires: samba-winbind-clients
 
-# Additional niceties
-Requires: cryptsetup
-Requires: htop
-Requires: iftop
+# XAPI stack add-ons
+Requires: irqbalance
+Requires: kpatch
+Requires: kexec-tools
+Requires: vcputune
+
+# Unversioned requires, sorted alphabetically, unreviewed
+Requires: dracut-network
+Requires: gnupg2
+Requires: ipset
+Requires: makedumpfile
+Requires: pmtools
+Requires: policycoreutils
+Requires: redhat-lsb-core
+Requires: redhat-lsb-submod-security
+Requires: sysfsutils
+Requires: sysstat
+Requires: system-config-firewall-tui
+Requires: vendor-update-keys
+Requires: xdelta
+Requires: xenserver-dracut
 
 %description
 This package has dependencies to all the packages that make a XCP-ng server.
