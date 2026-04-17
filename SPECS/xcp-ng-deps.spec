@@ -33,13 +33,17 @@ Requires: xen-hypervisor-elf
 # Additional niceties
 Requires: bash-completion
 Requires: cryptsetup
+Requires: file
 Requires: htop
 Requires: iftop
 Requires: lsof
+Requires: man-db
 Requires: mdadm
 Requires: memtest86+
 Requires: nano
+Requires: netcat
 # Requires: net-snmp
+Requires: nvme-cli
 Requires: openssh-clients
 Requires: parted
 # Requires: rsync
@@ -48,6 +52,7 @@ Requires: strace
 # Requires: sudo
 Requires: systemtap-runtime
 Requires: tcpdump
+Requires: tmux
 Requires: traceroute
 Requires: unzip
 Requires: vim-minimal
@@ -169,6 +174,7 @@ fi
 - Include dnf-plugins-core
 - Pull xen-hypervisor-elf, as xen-hypervisor since 4.20 only contains EFI binaries
 - Directly pull xapi-core guest-templates-json, only pulled in 8.3 by indirect ways
+- Install more convenience packages: man-db netcat nvme-cli tmux
 
 * Mon Mar 02 2026 Philippe Coval <philippe.coval@vates.tech> - 8.3-14
 - Require traceroute
