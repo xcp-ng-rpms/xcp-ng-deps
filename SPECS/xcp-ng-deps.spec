@@ -11,12 +11,12 @@ BuildArch:      noarch
 # core distro in addition to Alma's @core
 Requires: bzip2
 Requires: cronie-noanacron
-Requires: gdisk
+# Requires: gdisk
 Requires: grub
 Requires: grub-efi
 Requires: openssh-server
 Requires: rootfiles
-Requires: rsyslog
+# Requires: rsyslog
 Requires: smartmontools
 Requires: usbutils
 Requires: wget
@@ -34,13 +34,13 @@ Requires: lsof
 Requires: mdadm
 Requires: memtest86+
 Requires: nano
-Requires: net-snmp
+# Requires: net-snmp
 Requires: openssh-clients
 Requires: parted
-Requires: rsync
+# Requires: rsync
 Requires: screen
 Requires: strace
-Requires: sudo
+# Requires: sudo
 Requires: systemtap-runtime
 Requires: tcpdump
 Requires: traceroute
@@ -55,39 +55,39 @@ Requires: efibootmgr
 Requires: iscsi-initiator-utils
 
 # hardware support
-Requires: aic94xx-firmware
+# Requires: aic94xx-firmware
 Requires: linux-firmware
-Requires: vendor-drivers
+# Requires: vendor-drivers
 
 # XAPI stack (many should instead be Req'd by other packages)
 Requires: blktap
-Requires: control-slice
+# Requires: control-slice
 # XAPI chokes on nvidia GPUs without that package
-Requires: gpumon
+# Requires: gpumon
 Requires: guest-templates-json-data-linux
 Requires: guest-templates-json-data-other
 Requires: guest-templates-json-data-windows
-Requires: host-upgrade-plugin
+# Requires: host-upgrade-plugin
 Requires: rrdd-plugins
 Requires: sm-cli
 Requires: varstored
 Requires: varstored-tools
 Requires: vncterm
-Requires: vncsnapshot
-Requires: wsproxy
+# Requires: vncsnapshot
+# Requires: wsproxy
 Requires: xapi-nbd
-Requires: xapi-storage-script
+# Requires: xapi-storage-script
 Requires: xapi-tests
 Requires: xcp-featured
-Requires: xcp-ng-plymouth-theme
+# Requires: xcp-ng-plymouth-theme
 Requires: xcp-ng-pv-tools
 Requires: xcp-ng-xapi-plugins
 Requires: xcp-rrdd
 Requires: xen-crashdump-analyser
 Requires: xenopsd-cli
 Requires: xenopsd-xc
-Requires: xenserver-status-report
-Requires: xha
+# Requires: xenserver-status-report
+# Requires: xha
 Requires: xo-lite
 Requires: xsconsole
 
@@ -100,25 +100,25 @@ Requires: samba-winbind-clients
 
 # XAPI stack add-ons
 Requires: irqbalance
-Requires: kpatch
+# Requires: kpatch
 Requires: kexec-tools
 Requires: vcputune
 
 # Unversioned requires, sorted alphabetically, unreviewed
-Requires: dracut-network
-Requires: gnupg2
-Requires: ipset
-Requires: makedumpfile
-Requires: pmtools
-Requires: policycoreutils
-Requires: redhat-lsb-core
-Requires: redhat-lsb-submod-security
-Requires: sysfsutils
-Requires: sysstat
-Requires: system-config-firewall-tui
-Requires: vendor-update-keys
-Requires: xdelta
-Requires: xenserver-dracut
+# Requires: dracut-network
+# Requires: gnupg2
+# Requires: ipset
+# Requires: makedumpfile
+# Requires: pmtools
+# Requires: policycoreutils
+# Requires: redhat-lsb-core
+# Requires: redhat-lsb-submod-security
+# Requires: sysfsutils
+# Requires: sysstat
+# Requires: system-config-firewall-tui
+# Requires: vendor-update-keys
+# Requires: xdelta
+# Requires: xenserver-dracut
 
 %description
 This package has dependencies to all the packages that make a XCP-ng server.
