@@ -9,17 +9,18 @@ URL:            https://xcp-ng.org
 BuildArch:      noarch
 
 # core distro in addition to Alma's @core
+# Requires: almalinux-repos
 Requires: bzip2
 Requires: cronie-noanacron
 # Requires: gdisk
-Requires: grub
-Requires: grub-efi
+Requires: grub2-efi
 Requires: openssh-server
 Requires: rootfiles
 # Requires: rsyslog
 Requires: smartmontools
 Requires: usbutils
 Requires: wget
+Requires: which
 
 # core XCP-ng distro
 Requires: xcp-ng-release
