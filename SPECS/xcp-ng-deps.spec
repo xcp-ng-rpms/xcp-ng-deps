@@ -30,7 +30,6 @@ Requires: guest-templates-json-data-linux
 Requires: guest-templates-json-data-other
 Requires: guest-templates-json-data-windows
 Requires: host-upgrade-plugin
-Requires: interface-rename
 Requires: ipset
 Requires: irqbalance
 Requires: iscsi-initiator-utils
@@ -39,7 +38,6 @@ Requires: kpatch
 Requires: linux-firmware
 Requires: lsof
 Requires: makedumpfile
-Requires: mcelog
 Requires: mdadm
 Requires: memtest86+
 Requires: nano
@@ -59,7 +57,6 @@ Requires: rsyslog
 Requires: samba-client
 Requires: samba-winbind-clients
 Requires: screen
-Requires: sharutils
 Requires: sm-cli
 Requires: smartmontools
 Requires: strace
@@ -69,13 +66,11 @@ Requires: sysstat
 Requires: system-config-firewall-tui
 Requires: systemtap-runtime
 Requires: tcpdump
-Requires: telnet
 Requires: traceroute
 Requires: unzip
 Requires: usbutils
 Requires: varstored
 Requires: varstored-tools
-Requires: vconfig
 Requires: vcputune
 Requires: vendor-drivers
 Requires: vendor-update-keys
@@ -99,32 +94,19 @@ Requires: xen-crashdump-analyser
 Requires: xenopsd-cli
 Requires: xenopsd-xc
 Requires: xenserver-dracut
-Requires: xenserver-hwdata
 Requires: xenserver-status-report
 Requires: xha
 Requires: xo-lite
 Requires: xsconsole
-Requires: yum
 Requires: zip
 
 # XAPI chokes on nvidia GPUs without that package
 Requires: gpumon
 
-# host-installer needs this to be installed
-Requires: grubby
-
-Requires(post): sed
-
 # Additional niceties
 Requires: cryptsetup
 Requires: htop
 Requires: iftop
-Requires: yum-utils
-
-# Default provider of libverto-module-base in CentOS 7, to ensure
-# reproducibility of the nfs-utils -> gssproxy -> libverto-module-base
-# chain, which is too weak
-Requires: libverto-tevent
 
 %description
 This package has dependencies to all the packages that make a XCP-ng server.
@@ -161,6 +143,7 @@ fi
 - Include missing %%{dist} in Release
 - Drop Obsoletes clauses
 - Drop duplicate Requires that are or were pulled from other packages
+- Stop pulling obsolete packages
 
 * Mon Mar 02 2026 Philippe Coval <philippe.coval@vates.tech> - 8.3-14
 - Require traceroute
