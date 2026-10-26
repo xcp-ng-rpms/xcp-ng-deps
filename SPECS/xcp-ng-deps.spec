@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.3
-Release:        16
+Release:        17
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -71,7 +71,10 @@ Requires: policycoreutils
 Requires: portmap
 Requires: pyserial
 Requires: python-fasteners
-Requires: python2-xapi-storage
+
+# Update from python2 to python3
+Requires: python3-xapi-storage
+
 Requires: redhat-lsb-core
 Requires: redhat-lsb-submod-security
 Requires: rootfiles
@@ -236,6 +239,9 @@ fi
 %files
 
 %changelog
+* Fri Dec 04 2026 Philippe Coval <philippe.coval@vates.tech> - 8.3-17
+- Update xapi-storage python package to use python3 flavour
+
 * Tue Sep 29 2026 Stefanos Gerangelos <stefanos.gerangelos@vates.tech> - 8.3-16
 - Obsolete ldns
 - Obsolete unbound-libs
