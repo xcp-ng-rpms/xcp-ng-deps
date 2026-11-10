@@ -178,9 +178,26 @@ if [ -e %{_localstatedir}/lib/rpm-state/%{name}-%{version}-%{release}-update ]; 
     fi
 fi
 
+%triggerin -- screen
+changes=$(rpm --verify screen)
+if [ -z "$changes" ] ; then
+    echo "TODO: Revert screen hotfix for BZ#2385964 in xcp-ng-deps.spec"
+else
+    echo "TODO: Hotfixing screen: https://bugzilla.redhat.com/show_bug.cgi?id=2385964#c3"
+    rpm -q --qf '[%{FILEMODES:octal} %{FILEUSERNAME}:%{FILEGROUPNAME} %{FILENAMES}\n]' "screen" \
+        | while read -r modes owner path; do
+        chown --changes --no-dereference "$owner" "$path"  # Don't clear +s bit on links
+        [ -L "$path" ] || chmod --changes "${modes: -4}" "$path"  # Skip 2 first digits (for file types)
+    done
+    rpm --verify screen
+fi
+
 %files
 
 %changelog
+* Wed Dec 16 2026 Philippe Coval <philippe.coval@vates.tech> - 8.99-3.0.ydi.1.1
+- Hotfix for screen packaging bug on perms/owners (BZ#2385964)
+
 * Mon Dec 14 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-3.0.ydi.1
 - Bring back iptables-services
 
