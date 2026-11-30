@@ -53,6 +53,7 @@ Requires: screen
 Requires: strace
 Requires: systemtap-runtime
 Requires: tcpdump
+Requires: tmux
 Requires: traceroute
 Requires: unzip
 Requires: vim-minimal
@@ -115,9 +116,11 @@ Requires: xsconsole
 # Required in the installed host by host-installer
 Requires: dnf-plugins-core
 
+# required by xs-fcoe.service currently in xcp-ng-release-config
+Requires: fcoe-utils
+
 # dropped from the list, possibly temporarily
 # Requires: dracut-network
-# Requires: fcoe-utils
 # Requires: gnupg2
 # Requires: iproute-tc
 # Requires: ipset
