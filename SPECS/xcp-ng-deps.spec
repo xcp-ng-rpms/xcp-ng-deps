@@ -20,8 +20,12 @@ Requires: grub2-efi-aa64
 Requires: grub2-efi-aa64-modules
 %else
 # FIXME this should indeed be "%%ifarch x86_64" except it does not work
+%if 0%{?xcpng} >= 9
+Requires: grub
+%else
 Requires: grub2-efi-x64
 Requires: grub2-efi-x64-modules
+%endif
 Requires: shim-x64
 %endif
 Requires: kernel-xcpng
@@ -176,6 +180,7 @@ fi
 
 %changelog
 * Web Sep 30 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-1 WIP
+- Use XS Grub not almalinux (Philippe Coval)
 - Base for 9.0 based on Alma 10
 - Drop Obsoletes clauses
 - Drop duplicate Requires that are or were pulled from other packages
