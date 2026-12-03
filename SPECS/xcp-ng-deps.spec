@@ -14,6 +14,7 @@ Requires: bzip2
 Requires: cronie-noanacron
 # Requires: gdisk
 Requires: grub2-efi
+Requires: kernel-xcpng
 Requires: openssh-server
 Requires: rootfiles
 # Requires: rsyslog
@@ -23,6 +24,7 @@ Requires: wget
 Requires: which
 
 # core XCP-ng distro
+Requires: xcp-ng-config
 Requires: xcp-ng-release
 Requires: xcp-ng-release-config
 
@@ -84,6 +86,7 @@ Requires: xcp-featured
 Requires: xcp-ng-pv-tools
 Requires: xcp-ng-xapi-plugins
 Requires: xcp-rrdd
+# only Recommends:'d by kexec-tools for now
 Requires: xen-crashdump-analyser
 Requires: xenopsd-cli
 Requires: xenopsd-xc
