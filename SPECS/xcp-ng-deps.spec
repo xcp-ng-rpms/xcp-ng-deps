@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
-Version:        8.3
-Release:        14
+Version:        8.99
+Release:        1%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -8,196 +8,132 @@ URL:            https://xcp-ng.org
 
 BuildArch:      noarch
 
-# Unversioned requires, sorted alphabetically
-# Extracted from groups.xml
-Requires: aic94xx-firmware
-Requires: bash-completion
-Requires: blktap
+# core distro in addition to Alma's @core
+# Requires: almalinux-repos
 Requires: bzip2
+Requires: cronie-noanacron
+# Requires: gdisk
+Requires: grub2-efi
+Requires: kernel-xcpng
+Requires: openssh-server
+Requires: rootfiles
+# Requires: rsyslog
+Requires: smartmontools
+Requires: usbutils
+Requires: wget
+Requires: which
+
+# core XCP-ng distro
+Requires: xcp-ng-config
+Requires: xcp-ng-release
+Requires: xcp-ng-release-config
+Requires: xen-hypervisor-elf
+
+# Additional niceties
+Requires: bash-completion
+Requires: cryptsetup
+Requires: file
+Requires: htop
+Requires: iftop
+Requires: lsof
+Requires: man-db
+Requires: mdadm
+Requires: memtest86+
+Requires: nano
+Requires: netcat
+# Requires: net-snmp
+Requires: nvme-cli
+Requires: openssh-clients
+Requires: parted
+# Requires: rsync
+Requires: screen
+Requires: strace
+# Requires: sudo
+Requires: systemtap-runtime
+Requires: tcpdump
+Requires: tmux
+Requires: traceroute
+Requires: unzip
+Requires: vim-minimal
+Requires: zip
+
+# deps that should live somewhere else
 Requires: chrony
 Requires: cifs-utils
-Requires: compat-db47
-Requires: compat-libstdc++-33
-Requires: control-slice
-Requires: cronie-noanacron
-Requires: dracut-network
-Requires: e2fsprogs
 Requires: efibootmgr
-Requires: expect
-Requires: fcoe-utils
-Requires: gdisk
-Requires: gnupg2
-Requires: grub
-Requires: grub-efi
+Requires: iscsi-initiator-utils
+
+# hardware support
+# Requires: aic94xx-firmware
+Requires: linux-firmware
+# Requires: vendor-drivers
+
+# XAPI stack (many should instead be Req'd by other packages)
+Requires: xapi-core
+Requires: blktap
+# Requires: control-slice
+# XAPI chokes on nvidia GPUs without that package
+# Requires: gpumon
+Requires: guest-templates-json
 Requires: guest-templates-json-data-linux
 Requires: guest-templates-json-data-other
 Requires: guest-templates-json-data-windows
-Requires: host-upgrade-plugin
-Requires: interface-rename
-# Already required by xapi-core and xsconsole
-Requires: ipmitool
-Requires: iproute-tc
-Requires: ipset
-Requires: iptables
-Requires: irqbalance
-Requires: iscsi-initiator-utils
-Requires: kbd
-Requires: kexec-tools
-Requires: kpatch
-# Already required by xcp-emu-manager and xen-dom0-tools
-Requires: libempserver
-Requires: linux-firmware
-Requires: lsof
-Requires: makedumpfile
-Requires: mcelog
-Requires: mdadm
-Requires: memtest86+
-Requires: module-init-tools
-Requires: nano
-Requires: net-snmp
-Requires: nfs-utils
-Requires: openssh-clients
-Requires: openssh-server
-Requires: openssl-perl
-Requires: openvswitch
-Requires: parted
-# The following three, already required by xcp-ng-plymouth-theme
-Requires: plymouth
-Requires: plymouth-graphics-libs
-Requires: plymouth-plugin-script
-# Currently requires acpica-tools, also pulled by xenserver-status-report
-Requires: pmtools
-Requires: policycoreutils
-Requires: portmap
-Requires: pyserial
-Requires: python-fasteners
-Requires: python2-xapi-storage
-Requires: redhat-lsb-core
-Requires: redhat-lsb-submod-security
-Requires: rootfiles
+# Requires: host-upgrade-plugin
 Requires: rrdd-plugins
-Requires: rsync
-Requires: rsyslog
-Requires: samba-client
-Requires: samba-winbind-clients
-Requires: screen
-Requires: sharutils
-# Already pulled by xapi-core
-Requires: sm
 Requires: sm-cli
-Requires: smartmontools
-Requires: squeezed
-Requires: strace
-Requires: stunnel
-Requires: sudo
-Requires: sysfsutils
-Requires: sysstat
-Requires: system-config-firewall-tui
-Requires: systemtap-runtime
-Requires: tcpdump
-Requires: telnet
-Requires: traceroute
-Requires: unzip
-Requires: usbutils
 Requires: varstored
 Requires: varstored-tools
-Requires: vconfig
-Requires: vcputune
-Requires: vendor-drivers
-Requires: vendor-update-keys
-Requires: vhd-tool
-Requires: vim-minimal
-Requires: vncsnapshot
 Requires: vncterm
-Requires: wget
-Requires: wsproxy
-Requires: xapi-xe
+# Requires: vncsnapshot
+# Requires: wsproxy
 Requires: xapi-nbd
-Requires: xapi-storage-script
+# Requires: xapi-storage-script
 Requires: xapi-tests
 Requires: xcp-featured
-Requires: xcp-networkd
-Requires: xcp-ng-plymouth-theme
+# Requires: xcp-ng-plymouth-theme
 Requires: xcp-ng-pv-tools
-Requires: xcp-ng-release
-Requires: xcp-ng-release-config
 Requires: xcp-ng-xapi-plugins
 Requires: xcp-rrdd
-Requires: xdelta
+# only Recommends:'d by kexec-tools for now
 Requires: xen-crashdump-analyser
 Requires: xenopsd-cli
 Requires: xenopsd-xc
-Requires: xenserver-dracut
-Requires: xenserver-hwdata
 Requires: xenserver-status-report
-Requires: xha
+# Requires: xha
 Requires: xo-lite
 Requires: xsconsole
-Requires: yum
-Requires: zip
 
-# XAPI chokes on nvidia GPUs without that package
-Requires: gpumon
+# XAPI stack dependencies (most should instead be Req'd by other packages)
+Requires: e2fsprogs
+Requires: fcoe-utils
+Requires: nfs-utils
+Requires: samba-client
+Requires: samba-winbind-clients
 
-# host-installer needs this to be installed
-Requires: grubby
+# XAPI stack add-ons
+Requires: irqbalance
+# Requires: kpatch
+Requires: kexec-tools
+Requires: vcputune
 
-Requires(post): sed
+# Required in the installed host by host-installer
+Requires: dnf-plugins-core
 
-# Additional niceties
-Requires: cryptsetup
-Requires: htop
-Requires: iftop
-Requires: yum-utils
-
-# Default provider of libverto-module-base in CentOS 7, to ensure
-# reproducibility of the nfs-utils -> gssproxy -> libverto-module-base
-# chain, which is too weak
-Requires: libverto-tevent
-
-# Obsolete package to be removed during upgrade to 7.5 or higher
-Obsoletes: vgpu < 7.3.3
-
-# Obsolete packages to be removed during upgrade to 7.6 or higher
-Obsoletes: livepatch-utils <= 1.1.0-1
-Obsoletes: sm-transport-lib < 0.11.0
-Obsoletes: xapi-clusterd < 0.26.0
-Obsoletes: xapi-storage-plugins < 1.23.0
-
-# Obsolete packages to be removed during upgrade to 8.0 or higher
-Obsoletes: xen-device-model <= 0.10.3
-Obsoletes: xengt-modules <= 4.0.0
-Obsoletes: xenopsd-xenlight <= 0.66.0
-Obsoletes: xcp-ng-center < 8.0
-Obsoletes: systemd-networkd < 219-20
-
-# Obsolete packages to be removed during upgrade to 8.1 or higher
-Obsoletes: conversion-plugin
-Obsoletes: ntp <= 4.2.6p5-999.el7.centos
-Obsoletes: ntpdate <= 4.2.6p5-999.el7.centos
-
-# Obsolete packages to be removed during upgrade to 8.2 or higher
-Obsoletes: xenserver-firstboot
-Obsoletes: xcp-ng-secureboot-certs <= 1.0.0-2
-Obsoletes: security-tools
-
-# Obsolete packages to be removed during update/upgrade to 8.2.1 or higher
-Obsoletes: xenserver-transfer-vm
-
-# Obsolete packages to be removed during update/upgrade to 8.3.0 or higher
-Obsoletes: pbis-open-upgrade
-Obsoletes: pbis-open
-Obsoletes: sm-rawhba < 2.46
-Obsoletes: vhostmd < 0.5
-Obsoletes: linux-guest-loader < 2.3.1-2
-Obsoletes: linux-guest-loader-data < 2.3.1-2
-# dlm requires dlm-lib and corosync which requires corosynclib.
-# Obsolete them all.
-Obsoletes: corosynclib < 2.4.6
-Obsoletes: corosync < 2.4.6
-Obsoletes: dlm-lib < 4.0.7-1.0.1
-Obsoletes: dlm < 4.0.7-1.0.1
-Obsoletes: oprofile <= 0.9.9-25.el7_5.1
+# Unversioned requires, sorted alphabetically, unreviewed
+# Requires: dracut-network
+# Requires: gnupg2
+# Requires: ipset
+# Requires: makedumpfile
+# Requires: pmtools
+# Requires: policycoreutils
+# Requires: redhat-lsb-core
+# Requires: redhat-lsb-submod-security
+# Requires: sysfsutils
+# Requires: sysstat
+# Requires: system-config-firewall-tui
+# Requires: vendor-update-keys
+# Requires: xdelta
+# Requires: xenserver-dracut
 
 %description
 This package has dependencies to all the packages that make a XCP-ng server.
@@ -229,6 +165,17 @@ fi
 %files
 
 %changelog
+* Thu Dec 03 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-1 WIP
+- Base for 9.0 based on Alma 10
+- Include missing %%{dist} in Release
+- Drop Obsoletes clauses
+- Drop duplicate Requires that are or were pulled from other packages
+- Stop pulling obsolete packages
+- Include dnf-plugins-core
+- Pull xen-hypervisor-elf, as xen-hypervisor since 4.20 only contains EFI binaries
+- Directly pull xapi-core guest-templates-json, only pulled in 8.3 by indirect ways
+- Install more convenience packages: man-db netcat nvme-cli tmux
+
 * Mon Mar 02 2026 Philippe Coval <philippe.coval@vates.tech> - 8.3-14
 - Require traceroute
 
