@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        3%{?dist}
+Release:        3.0.ydi.1%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -62,10 +62,16 @@ Requires: unzip
 Requires: vim-minimal
 Requires: zip
 
+# iptables-services-1.8.10-15.fc41 requires /usr/sbin/restorecon
+Requires: policycoreutils
+
 # deps that should live somewhere else
 Requires: chrony
 Requires: cifs-utils
 Requires: efibootmgr
+Requires: iptables-legacy
+Requires: iptables-services
+Requires: iptables-utils
 Requires: iscsi-initiator-utils
 
 # hardware support
@@ -175,6 +181,9 @@ fi
 %files
 
 %changelog
+* Mon Dec 14 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-3.0.ydi.1
+- Bring back iptables-services
+
 * Mon Dec 14 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-3
 - Stop pulling fcoe-utils
 
