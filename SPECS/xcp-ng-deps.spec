@@ -165,7 +165,7 @@ fi
 %files
 
 %changelog
-* Thu Dec 03 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-1 WIP
+* Thu Dec 03 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-1
 - Base for 9.0 based on Alma 10
 - Include missing %%{dist} in Release
 - Drop Obsoletes clauses
