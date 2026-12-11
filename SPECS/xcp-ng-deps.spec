@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -67,6 +67,10 @@ Requires: iscsi-initiator-utils
 # Requires: aic94xx-firmware
 Requires: linux-firmware
 # Requires: vendor-drivers
+
+# linux-firmware Recommends the amd ucode but not the intel one
+Requires: amd-ucode-firmware
+Requires: microcode_ctl
 
 # XAPI stack (many should instead be Req'd by other packages)
 Requires: xapi-core
@@ -165,6 +169,9 @@ fi
 %files
 
 %changelog
+* Fri Dec 11 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-2 - WIP
+- Include amd-ucode-firmware and microcode_ctl
+
 * Thu Dec 03 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-1
 - Base for 9.0 based on Alma 10
 - Include missing %%{dist} in Release
