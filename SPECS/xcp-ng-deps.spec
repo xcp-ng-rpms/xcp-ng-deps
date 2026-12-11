@@ -62,10 +62,16 @@ Requires: unzip
 Requires: vim-minimal
 Requires: zip
 
+# iptables-services-1.8.10-15.fc41 requires /usr/sbin/restorecon
+Requires: policycoreutils
+
 # deps that should live somewhere else
 Requires: chrony
 Requires: cifs-utils
 Requires: efibootmgr
+Requires: iptables-legacy
+Requires: iptables-services
+Requires: iptables-utils
 Requires: iscsi-initiator-utils
 
 # hardware support
@@ -174,6 +180,9 @@ fi
 %files
 
 %changelog
+* Fri Dec 11 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-2.0.ydi.1
+- Bring back iptables-services
+
 * Fri Dec 11 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-2
 - Include amd-ucode-firmware and microcode_ctl
 - Include tar, hostname
