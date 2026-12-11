@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -19,9 +19,14 @@ Requires: openssh-server
 Requires: rootfiles
 # Requires: rsyslog
 Requires: smartmontools
+Requires: tar
 Requires: usbutils
 Requires: wget
 Requires: which
+
+## legacy core distro, somewhat deprecated?
+# hostnamectl is the systemd-world way
+Requires: hostname
 
 # core XCP-ng distro
 Requires: xcp-ng-config
@@ -67,6 +72,10 @@ Requires: iscsi-initiator-utils
 # Requires: aic94xx-firmware
 Requires: linux-firmware
 # Requires: vendor-drivers
+
+# linux-firmware Recommends the amd ucode but not the intel one
+Requires: amd-ucode-firmware
+Requires: microcode_ctl
 
 # XAPI stack (many should instead be Req'd by other packages)
 Requires: xapi-core
@@ -165,7 +174,11 @@ fi
 %files
 
 %changelog
-* Thu Dec 03 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-1 WIP
+* Fri Dec 11 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-2
+- Include amd-ucode-firmware and microcode_ctl
+- Include tar, hostname
+
+* Thu Dec 03 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-1
 - Base for 9.0 based on Alma 10
 - Include missing %%{dist} in Release
 - Drop Obsoletes clauses
