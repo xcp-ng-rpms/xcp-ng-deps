@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -114,7 +114,8 @@ Requires: xsconsole
 
 # XAPI stack dependencies (most should instead be Req'd by other packages)
 Requires: e2fsprogs
-Requires: fcoe-utils
+# used by xs-fcoe (not functional today) and pulls lldpad
+#Requires: fcoe-utils
 Requires: nfs-utils
 Requires: samba-client
 Requires: samba-winbind-clients
@@ -174,6 +175,9 @@ fi
 %files
 
 %changelog
+* Mon Dec 14 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-3
+- Stop pulling fcoe-utils
+
 * Fri Dec 11 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-2
 - Include amd-ucode-firmware and microcode_ctl
 - Include tar, hostname
