@@ -1,6 +1,6 @@
 Name:           xcp-ng-deps
 Version:        8.99
-Release:        2%{?dist}
+Release:        3.0.ydi.1%{?dist}
 Summary:        A meta package pulling all needed dependencies for XCP-ng
 # License covers this spec file
 License:        GPLv2
@@ -62,10 +62,16 @@ Requires: unzip
 Requires: vim-minimal
 Requires: zip
 
+# iptables-services-1.8.10-15.fc41 requires /usr/sbin/restorecon
+Requires: policycoreutils
+
 # deps that should live somewhere else
 Requires: chrony
 Requires: cifs-utils
 Requires: efibootmgr
+Requires: iptables-legacy
+Requires: iptables-services
+Requires: iptables-utils
 Requires: iscsi-initiator-utils
 
 # hardware support
@@ -114,7 +120,8 @@ Requires: xsconsole
 
 # XAPI stack dependencies (most should instead be Req'd by other packages)
 Requires: e2fsprogs
-Requires: fcoe-utils
+# used by xs-fcoe (not functional today) and pulls lldpad
+#Requires: fcoe-utils
 Requires: nfs-utils
 Requires: samba-client
 Requires: samba-winbind-clients
@@ -171,9 +178,32 @@ if [ -e %{_localstatedir}/lib/rpm-state/%{name}-%{version}-%{release}-update ]; 
     fi
 fi
 
+%triggerin -- screen
+changes=$(rpm --verify screen)
+if [ -z "$changes" ] ; then
+    echo "TODO: Revert screen hotfix for BZ#2385964 in xcp-ng-deps.spec"
+else
+    echo "TODO: Hotfixing screen: https://bugzilla.redhat.com/show_bug.cgi?id=2385964#c3"
+    rpm -q --qf '[%{FILEMODES:octal} %{FILEUSERNAME}:%{FILEGROUPNAME} %{FILENAMES}\n]' "screen" \
+        | while read -r modes owner path; do
+        chown --changes --no-dereference "$owner" "$path"  # Don't clear +s bit on links
+        [ -L "$path" ] || chmod --changes "${modes: -4}" "$path"  # Skip 2 first digits (for file types)
+    done
+    rpm --verify screen
+fi
+
 %files
 
 %changelog
+* Wed Dec 16 2026 Philippe Coval <philippe.coval@vates.tech> - 8.99-3.0.ydi.1.1
+- Hotfix for screen packaging bug on perms/owners (BZ#2385964)
+
+* Mon Dec 14 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-3.0.ydi.1
+- Bring back iptables-services
+
+* Mon Dec 14 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-3
+- Stop pulling fcoe-utils
+
 * Fri Dec 11 2026 Yann Dirson <yann.dirson@vates.tech> - 8.99-2
 - Include amd-ucode-firmware and microcode_ctl
 - Include tar, hostname
